@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - Premium Fashion Store | Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #d4af37;
+            --accent-color: #f5f5f5;
+            --text-dark: #2c2c2c;
+            --text-light: #ffffff;
+            --hover-color: #c99f2e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #f8f8f8;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Banner */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            overflow: hidden;
+        }
+
+        .hero-carousel {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-slide.active {
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--text-light);
+            max-width: 800px;
+            padding: 2rem;
+            animation: slideInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-light);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Why Choose LUXE Section */
+        .why-choose-luxe {
+            padding: 6rem 2rem;
+            background: var(--text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            position: relative;
+            padding-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--accent-color);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary-color);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary-color);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .feature-description {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Carousel Indicators */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.8rem;
+            z-index: 20;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .indicator.active {
+            background: var(--secondary-color);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: var(--primary-color);
+                gap: 0;
+                padding: 1rem 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu a {
+                padding: 0.8rem 2rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(10px, 10px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+
+            .nav-icons {
+                gap: 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                letter-spacing: 3px;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 1rem 2rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .feature-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.9rem 1.8rem;
+                font-size: 1rem;
+            }
+            
+            .carousel-indicators {
+                bottom: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">LUXE</div>
+        <ul class="nav-menu">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+            <button class="icon-btn" onclick="toggleWishlist()">❤️</button>
+            <button class="icon-btn" onclick="viewCart()">🛍️</button>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-carousel">
+            <div class="carousel-slide active" style="background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)"></div>
+            <div class="carousel-slide" style="background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%)"></div>
+            <div class="carousel-slide" style="background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%)"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-subtitle">Exclusive Premium Fashion</div>
+            <h1 class="hero-title">ELEVATE YOUR STYLE WITH LUXE</h1>
+            <p class="hero-description">Discover the epitome of luxury fashion. Handcrafted collections featuring the finest materials from around the world. Experience unparalleled quality and sophistication.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="handleShopClick()">SHOP COLLECTION</button>
+                <button class="btn btn-secondary" onclick="handleLearnClick()">EXPLORE LUXE</button>
+            </div>
+        </div>
+
+        <div class="carousel-indicators">
+            <span class="indicator active" onclick="changeSlide(0)"></span>
+            <span class="indicator" onclick="changeSlide(1)"></span>
+            <span class="indicator" onclick="changeSlide(2)"></span>
+        </div>
+    </section>
+
+    <!-- Why Choose LUXE Section -->
+    <section class="why-choose-luxe">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Why Choose LUXE</h2>
+            <p class="section-subtitle scroll-animate">Experience the difference with our commitment to excellence, quality, and unparalleled customer service</p>
+            
+            <div class="features-grid">
+                <div class="feature-card scroll-animate">
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">Premium Quality</h3>
+                    <p class="feature-description">Every piece is meticulously crafted using only the finest materials. Our quality control ensures perfection in every stitch and seam.</p>
+                </div>
+                
+                <div class="feature-card scroll-animate">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Exclusive Designs</h3>
+                    <p class="feature-description">Our in-house designers create unique collections that blend contemporary trends with timeless elegance. Limited edition pieces available.</p>
+                </div>
+                
+                <div class="feature-card scroll-animate">
+                    <div class="feature-icon">🌱</div>
+                    <h3 class="feature-title">Sustainable Fashion</h3>
+                    <p class="feature-description">Committed to ethical sourcing and eco-friendly practices. We believe luxury should be sustainable and responsible.</p>
+                </div>
+                
+                <div class="feature-card scroll-animate">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Secure Shopping</h3>
+                    <p class="feature-description">Shop with confidence using our bank-level encrypted payment system. Your privacy and security are our top priority.</p>
+                </div>
+                
+                <div class="feature-card scroll-animate">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Worldwide Delivery</h3>
+                    <p class="feature-description">Fast and reliable shipping to over 50 countries. Free express delivery on orders above $500. Real-time tracking available.</p>
+                </div>
+                
+                <div class="feature-card scroll-animate">
+                    <div class="feature-icon">👑</div>
+                    <h3 class="feature-title">VIP Experience</h3>
+                    <p class="feature-description">Personal styling consultations, early access to collections, and exclusive member-only events for our valued customers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section scroll-animate">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Designer Collections</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Customer Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="site-footer" role="contentinfo" aria-label="Site Footer">
+        <style>
+            .site-footer {
+                background: linear-gradient(180deg, rgba(26,26,26,1) 0%, rgba(22,22,22,1) 100%);
+                color: var(--text-light);
+                padding: 4rem 2rem 1.5rem;
+                border-top: 4px solid var(--secondary-color);
+                box-shadow: 0 -6px 30px rgba(0,0,0,0.25);
+            }
+
+            .footer-top {
+                max-width: 1200px;
+                margin: 0 auto 2rem;
+                display: grid;
+                grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+                gap: 2rem;
+                align-items: start;
+            }
+
+            .footer-brand .logo {
+                font-size: 1.8rem;
+                color: var(--secondary-color);
+                font-weight: 800;
+                letter-spacing: 2px;
+                margin-bottom: 0.8rem;
+            }
+
+            .brand-desc {
+                color: rgba(255,255,255,0.85);
+                font-size: 1rem;
+                line-height: 1.6;
+                margin-bottom: 1rem;
+            }
+
+            .footer-nav h4,
+            .footer-contact h4,
+            .footer-newsletter h4 {
+                color: var(--text-light);
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+            }
+
+            .footer-nav ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .footer-nav a,
+            .footer-contact a {
+                color: rgba(255,255,255,0.85);
+                font-size: 0.95rem;
+                text-decoration: none;
+                display: inline-block;
+                margin-bottom: 0.6rem;
+                transition: all 0.2s ease;
+                padding: 0.2rem 0;
+            }
+
+            .footer-nav a:hover,
+            .footer-contact a:hover {
+                color: var(--secondary-color);
+                transform: translateX(5px);
+            }
+
+            .footer-contact p {
+                margin: 0 0 0.7rem 0;
+                color: rgba(255,255,255,0.85);
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+
+            .footer-newsletter form {
+                display: flex;
+                gap: 0.6rem;
+                align-items: center;
+                margin-bottom: 1rem;
+            }
+
+            .footer-newsletter input[type="email"] {
+                flex: 1 1 auto;
+                padding: 0.8rem 1rem;
+                border-radius: 6px;
+                border: 1px solid rgba(255,255,255,0.08);
+                background: rgba(255,255,255,0.03);
+                color: var(--text-light);
+                outline: none;
+                font-size: 0.95rem;
+                transition: all 0.3s ease;
+            }
+
+            .footer-newsletter input[type="email"]:focus {
+                border-color: var(--secondary-color);
+                box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+            }
+
+            .footer-newsletter .btn-primary {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.95rem;
+                border-radius: 6px;
+                border-width: 2px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .socials {
+                display: flex;
+                gap: 0.75rem;
+                margin-top: 1rem;
+            }
+
+            .socials a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+                background: rgba(255,255,255,0.04);
+                color: var(--text-light);
+                text-decoration: none;
+                font-size: 1.1rem;
+                transition: all 0.2s ease;
+            }
+
+            .socials a:hover {
+                transform: translateY(-4px);
+                background: var(--secondary-color);
+                color: var(--primary-color);
+                box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            }
+
+            .footer-bottom {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid rgba(255,255,255,0.03);
+                color: rgba(255,255,255,0.7);
+                font-size: 0.9rem;
+            }
+
+            .footer-bottom-links {
+                display: flex;
+                gap: 1.5rem;
+            }
+
+            .footer-bottom-links a {
+                color: rgba(255,255,255,0.7);
+                text-decoration: none;
+                transition: color 0.2s ease;
+            }
+
+            .footer-bottom-links a:hover {
+                color: var(--secondary-color);
+            }
+
+            #back-to-top {
+                background: rgba(255,255,255,0.06);
+                color: var(--text-light);
+                border: none;
+                padding: 0.6rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 0.9rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                transition: all 0.2s ease;
+            }
+
+            #back-to-top:hover {
+                transform: translateY(-3px);
+                background: var(--secondary-color);
+                color: var(--primary-color);
+                box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            }
+
+            #back-to-top.hidden {
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(6px);
+            }
+
+            @media (max-width: 900px) {
+                .footer-top {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 2rem 1.5rem;
+                }
+                .footer-newsletter {
+                    grid-column: 1 / -1;
+                }
+                .footer-brand {
+                    grid-column: 1 / -1;
+                }
+            }
+
+            @media (max-width: 520px) {
+                .footer-top {
+                    grid-template-columns: 1fr;
+                }
+                .footer-bottom {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 1rem;
+                    text-align: center;
+                }
+                .footer-bottom-links {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 1rem;
+                }
+                #back-to-top {
+                    align-self: center;
+                    margin-top: 0.5rem;
+                }
+            }
+        </style>
+
+        <div class="footer-top">
+            <div class="footer-brand" aria-hidden="false">
+                <div class="logo">LUXE</div>
+                <p class="brand-desc">Experience the pinnacle of luxury fashion. Curated collections, exceptional craftsmanship, and unparalleled service for the discerning individual. Where elegance meets innovation.</p>
+                <div class="socials" aria-label="Social links">
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Pinterest">📌</a>
+                    <a href="#" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="premium.html">Premium Collection</a></li>
+                    <li><a href="sustainable.html">Sustainable</a></li>
+                    <li><a href="accessories.html">Accessories</a></li>
+                    <li><a href="limited-edition.html">Limited Edition</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><strong>Customer Care:</strong> <a href="tel:+1234567890">+1 234 567 890</a></p>
+                <p><strong>Email:</strong> <a href="mailto:hello@luxe.com">hello@luxe.com</a></p>
+                <p><strong>Hours:</strong> Mon–Fri · 9am–6pm EST</p>
+                <p><strong>Address:</strong> 123 Luxury Avenue, New York, NY 10001</p>
+            </div>
+
+            <div class="footer-newsletter" aria-label="Newsletter signup">
+                <h4>Stay Updated</h4>
+                <p style="color: rgba(255,255,255,0.7); margin-bottom: 1rem; font-size: 0.9rem;">Subscribe to our newsletter for exclusive updates, early access, and special offers.</p>
+                <form id="newsletter-form" novalidate>
+                    <input type="email" name="email" placeholder="Enter your email" aria-label="Email address" required>
+                    <button class="btn btn-primary" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>© <span id="luxe-year"></span> LUXE. All rights reserved. | Premium Fashion Store</div>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns & Exchanges</a>
+            </div>
+            <button id="back-to-top" class="icon-btn hidden" aria-label="Back to top">↑ Back to top</button>
+        </div>
+
+        <script>
+            (function () {
+                // set year
+                const yearEl = document.getElementById('luxe-year');
+                if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+                // newsletter
+                const form = document.getElementById('newsletter-form');
+                if (form) {
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const email = (form.email && form.email.value || '').trim();
+                        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                        if (!valid) {
+                            alert('Please enter a valid email address.');
+                            return;
+                        }
+                        // UX feedback
+                        const btn = form.querySelector('button[type="submit"]');
+                        const orig = btn.textContent;
+                        btn.textContent = 'Subscribed ✓';
+                        btn.disabled = true;
+                        setTimeout(() => { 
+                            btn.textContent = orig; 
+                            btn.disabled = false; 
+                            form.reset(); 
+                            alert('Thank you for subscribing to LUXE! You\'ll receive our newsletter soon.'); 
+                        }, 1500);
+                    });
+                }
+
+                // back to top behavior
+                const back = document.getElementById('back-to-top');
+                if (back) {
+                    const toggleVisibility = () => {
+                        if (window.scrollY > 300) back.classList.remove('hidden');
+                        else back.classList.add('hidden');
+                    };
+                    back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                    window.addEventListener('scroll', toggleVisibility);
+                    // initial
+                    toggleVisibility();
+                }
+            })();
+        </script>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.indicator');
+
+        function changeSlide(n) {
+            currentSlide = n;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                indicators[index].classList.remove('active');
+            });
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+        }
+
+        function autoSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateCarousel();
+        }
+
+        setInterval(autoSlide, 5000);
+
+        // Hamburger menu
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Button click handlers
+        function handleShopClick() {
+            alert('Welcome to LUXE! Explore our exclusive premium collections. Redirecting to shop page...');
+            // In production: window.location.href = 'shop.html';
+        }
+
+        function handleLearnClick() {
+            alert('Discover the LUXE story. Learn about our commitment to quality, craftsmanship, and sustainable luxury fashion.');
+            // In production: window.location.href = 'about.html';
+        }
+        
+        function toggleSearch() {
+            alert('Search functionality coming soon! Browse our collections to discover luxury fashion.');
+        }
+        
+        function toggleWishlist() {
+            alert('Your wishlist is empty. Start building your luxury collection!');
+        }
+        
+        function viewCart() {
+            alert('Your shopping cart is currently empty. Begin your luxury shopping experience.');
+        }
+
+        // Scroll animation for Why Choose LUXE section
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Responsive navigation adjustment
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

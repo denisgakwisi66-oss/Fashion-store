@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - LUXE Premium Fashion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #d4af37;
+            --accent-color: #f5f5f5;
+            --text-dark: #2c2c2c;
+            --text-light: #ffffff;
+            --hover-color: #c99f2e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #f8f8f8;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            color: var(--text-light);
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.15;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--text-light);
+        }
+
+        .breadcrumb span {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Collections Filter */
+        .collections-filter {
+            padding: 3rem 2rem;
+            background: var(--text-light);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.8rem 1.5rem;
+            background: var(--accent-color);
+            border: 2px solid transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .filter-tab:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .filter-tab.active {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .sort-select {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid rgba(0,0,0,0.1);
+            border-radius: 50px;
+            background: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        /* Collections Grid */
+        .collections-grid-section {
+            padding: 4rem 2rem;
+            background: var(--text-light);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            position: relative;
+            padding-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .collection-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            background: var(--text-light);
+            height: 500px;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .collection-image {
+            width: 100%;
+            height: 65%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .collection-card:hover .collection-image {
+            transform: scale(1.05);
+        }
+
+        .collection-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .collection-content {
+            padding: 2rem;
+            height: 35%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .collection-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .collection-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .collection-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .collection-items {
+            font-size: 0.9rem;
+            color: #777;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Featured Collection */
+        .featured-collection {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-collection::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.15;
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .featured-text {
+            padding-right: 2rem;
+        }
+
+        .featured-tag {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .featured-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .featured-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .featured-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .featured-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Seasonal Collections */
+        .seasonal-collections {
+            padding: 6rem 2rem;
+            background: var(--accent-color);
+        }
+
+        .seasonal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .seasonal-card {
+            background: var(--text-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .seasonal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .seasonal-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .seasonal-content {
+            padding: 1.5rem;
+        }
+
+        .seasonal-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .seasonal-desc {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--text-light);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: var(--primary-color);
+                gap: 0;
+                padding: 1rem 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu a {
+                padding: 0.8rem 2rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(10px, 10px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+
+            .nav-icons {
+                gap: 1rem;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .collections-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .featured-text {
+                padding-right: 0;
+                text-align: center;
+            }
+
+            .featured-stats {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .page-header {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .collection-card {
+                height: 450px;
+            }
+
+            .filter-tab {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">LUXE</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="collections.html" class="active">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+            <button class="icon-btn" onclick="toggleWishlist()">❤️</button>
+            <button class="icon-btn" onclick="viewCart()">🛍️</button>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1 class="page-title">Our Collections</h1>
+            <p class="page-subtitle">Discover curated luxury collections that blend timeless elegance with contemporary design. Each piece tells a story of craftsmanship and sophistication.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>/</span>
+                <span>Collections</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Filter -->
+    <section class="collections-filter">
+        <div class="container">
+            <div class="filter-container">
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterCollections('all')">All Collections</div>
+                    <div class="filter-tab" onclick="filterCollections('new')">New Arrivals</div>
+                    <div class="filter-tab" onclick="filterCollections('sustainable')">Sustainable</div>
+                    <div class="filter-tab" onclick="filterCollections('premium')">Premium</div>
+                    <div class="filter-tab" onclick="filterCollections('limited')">Limited Edition</div>
+                </div>
+                <select class="sort-select" onchange="sortCollections(this.value)">
+                    <option value="featured">Featured First</option>
+                    <option value="newest">Newest First</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="name">A to Z</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Grid -->
+    <section class="collections-grid-section">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Curated Luxury Collections</h2>
+            <p class="section-subtitle scroll-animate">Explore our exclusive collections, each meticulously crafted with premium materials and exceptional attention to detail.</p>
+            
+            <div class="collections-grid">
+                <!-- Collection 1 -->
+                <div class="collection-card scroll-animate" data-category="new premium">
+                    <div class="collection-badge">New Arrival</div>
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Eternal Elegance Collection" class="collection-image">
+                    <div class="collection-content">
+                        <div>
+                            <h3 class="collection-title">Eternal Elegance</h3>
+                            <p class="collection-description">Timeless pieces that transcend seasons. Classic silhouettes reimagined with modern luxury fabrics and exquisite detailing.</p>
+                        </div>
+                        <div class="collection-meta">
+                            <div class="collection-items">✨ 45 Premium Items</div>
+                            <a href="#" class="btn btn-outline">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collection 2 -->
+                <div class="collection-card scroll-animate" data-category="sustainable">
+                    <div class="collection-badge">Sustainable</div>
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Green Luxury Collection" class="collection-image">
+                    <div class="collection-content">
+                        <div>
+                            <h3 class="collection-title">Green Luxury</h3>
+                            <p class="collection-description">Ethically sourced materials meet sophisticated design. Eco-conscious fashion without compromising on style or quality.</p>
+                        </div>
+                        <div class="collection-meta">
+                            <div class="collection-items">🌿 32 Sustainable Items</div>
+                            <a href="#" class="btn btn-outline">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collection 3 -->
+                <div class="collection-card scroll-animate" data-category="limited premium">
+                    <div class="collection-badge">Limited Edition</div>
+                    <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Golden Hour Collection" class="collection-image">
+                    <div class="collection-content">
+                        <div>
+                            <h3 class="collection-title">Golden Hour</h3>
+                            <p class="collection-description">Exclusive evening wear collection featuring hand-embellished details and luxurious silk fabrics for unforgettable moments.</p>
+                        </div>
+                        <div class="collection-meta">
+                            <div class="collection-items">🌟 18 Exclusive Items</div>
+                            <a href="#" class="btn btn-outline">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collection 4 -->
+                <div class="collection-card scroll-animate" data-category="new">
+                    <div class="collection-badge">New Arrival</div>
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Urban Sophisticate" class="collection-image">
+                    <div class="collection-content">
+                        <div>
+                            <h3 class="collection-title">Urban Sophisticate</h3>
+                            <p class="collection-description">Modern workwear and city essentials crafted from premium Italian wool and innovative performance fabrics.</p>
+                        </div>
+                        <div class="collection-meta">
+                            <div class="collection-items">🏙️ 28 City Pieces</div>
+                            <a href="#" class="btn btn-outline">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collection 5 -->
+                <div class="collection-card scroll-animate" data-category="sustainable premium">
+                    <div class="collection-badge">Sustainable</div>
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Artisan Heritage" class="collection-image">
+                    <div class="collection-content">
+                        <div>
+                            <h3 class="collection-title">Artisan Heritage</h3>
+                            <p class="collection-description">Celebrating traditional craftsmanship with modern design. Handwoven textiles and artisanal techniques.</p>
+                        </div>
+                        <div class="collection-meta">
+                            <div class="collection-items">👐 24 Handcrafted Items</div>
+                            <a href="#" class="btn btn-outline">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collection 6 -->
+                <div class="collection-card scroll-animate" data-category="limited">
+                    <div class="collection-badge">Limited Edition</div>
+                    <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Midnight Velvet" class="collection-image">
+                    <div class="collection-content">
+                        <div>
+                            <h3 class="collection-title">Midnight Velvet</h3>
+                            <p class="collection-description">Opulent velvet collection for special occasions. Rich textures and deep hues create dramatic evening wear.</p>
+                        </div>
+                        <div class="collection-meta">
+                            <div class="collection-items">🌙 15 Evening Pieces</div>
+                            <a href="#" class="btn btn-outline">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="featured-collection scroll-animate">
+        <div class="featured-content">
+            <div class="featured-text">
+                <div class="featured-tag">Collection of the Season</div>
+                <h2 class="featured-title">The Renaissance Collection</h2>
+                <p class="featured-description">A modern interpretation of Renaissance artistry. This collection blends historical inspiration with contemporary luxury, featuring hand-embroidered details, rich brocades, and innovative fabric treatments.</p>
+                
+                <div class="featured-stats">
+                    <div class="stat">
+                        <div class="stat-number">58</div>
+                        <div class="stat-label">Exclusive Pieces</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Artisan Partners</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Sustainable</div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn btn-primary">Explore This Collection</a>
+            </div>
+            
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Renaissance Collection">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seasonal Collections -->
+    <section class="seasonal-collections">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Seasonal Selections</h2>
+            <p class="section-subtitle scroll-animate">Curated collections designed for every season, featuring weather-appropriate fabrics and seasonal color palettes.</p>
+            
+            <div class="seasonal-grid">
+                <div class="seasonal-card scroll-animate">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Summer Breeze" class="seasonal-image">
+                    <div class="seasonal-content">
+                        <h3 class="seasonal-title">Summer Breeze</h3>
+                        <p class="seasonal-desc">Lightweight linens, breezy cottons, and vibrant hues for warm days.</p>
+                        <a href="#" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Collection</a>
+                    </div>
+                </div>
+                
+                <div class="seasonal-card scroll-animate">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Autumn Gold" class="seasonal-image">
+                    <div class="seasonal-content">
+                        <h3 class="seasonal-title">Autumn Gold</h3>
+                        <p class="seasonal-desc">Rich textures, warm tones, and cozy layers for crisp fall days.</p>
+                        <a href="#" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Collection</a>
+                    </div>
+                </div>
+                
+                <div class="seasonal-card scroll-animate">
+                    <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Winter Luxe" class="seasonal-image">
+                    <div class="seasonal-content">
+                        <h3 class="seasonal-title">Winter Luxe</h3>
+                        <p class="seasonal-desc">Opulent fabrics, sophisticated layers, and holiday-ready elegance.</p>
+                        <a href="#" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Collection</a>
+                    </div>
+                </div>
+                
+                <div class="seasonal-card scroll-animate">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Spring Bloom" class="seasonal-image">
+                    <div class="seasonal-content">
+                        <h3 class="seasonal-title">Spring Bloom</h3>
+                        <p class="seasonal-desc">Fresh florals, pastel palettes, and lightweight fabrics for renewal.</p>
+                        <a href="#" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Collection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section scroll-animate">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Can't Find What You're Looking For?</h2>
+                <p class="cta-text">Our personal shopping service can help you discover pieces that perfectly match your style and preferences. Schedule a consultation with our luxury stylists.</p>
+                <a href="contact.html" class="btn btn-primary">Book a Styling Session</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="site-footer" role="contentinfo" aria-label="Site Footer">
+        <style>
+            .site-footer {
+                background: linear-gradient(180deg, rgba(26,26,26,1) 0%, rgba(22,22,22,1) 100%);
+                color: var(--text-light);
+                padding: 4rem 2rem 1.5rem;
+                border-top: 4px solid var(--secondary-color);
+                box-shadow: 0 -6px 30px rgba(0,0,0,0.25);
+            }
+
+            .footer-top {
+                max-width: 1200px;
+                margin: 0 auto 2rem;
+                display: grid;
+                grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+                gap: 2rem;
+                align-items: start;
+            }
+
+            .footer-brand .logo {
+                font-size: 1.8rem;
+                color: var(--secondary-color);
+                font-weight: 800;
+                letter-spacing: 2px;
+                margin-bottom: 0.8rem;
+            }
+
+            .brand-desc {
+                color: rgba(255,255,255,0.85);
+                font-size: 1rem;
+                line-height: 1.6;
+                margin-bottom: 1rem;
+            }
+
+            .footer-nav h4,
+            .footer-contact h4,
+            .footer-newsletter h4 {
+                color: var(--text-light);
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+            }
+
+            .footer-nav ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .footer-nav a,
+            .footer-contact a {
+                color: rgba(255,255,255,0.85);
+                font-size: 0.95rem;
+                text-decoration: none;
+                display: inline-block;
+                margin-bottom: 0.6rem;
+                transition: all 0.2s ease;
+                padding: 0.2rem 0;
+            }
+
+            .footer-nav a:hover,
+            .footer-contact a:hover {
+                color: var(--secondary-color);
+                transform: translateX(5px);
+            }
+
+            .footer-contact p {
+                margin: 0 0 0.7rem 0;
+                color: rgba(255,255,255,0.85);
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+
+            .footer-newsletter form {
+                display: flex;
+                gap: 0.6rem;
+                align-items: center;
+                margin-bottom: 1rem;
+            }
+
+            .footer-newsletter input[type="email"] {
+                flex: 1 1 auto;
+                padding: 0.8rem 1rem;
+                border-radius: 6px;
+                border: 1px solid rgba(255,255,255,0.08);
+                background: rgba(255,255,255,0.03);
+                color: var(--text-light);
+                outline: none;
+                font-size: 0.95rem;
+                transition: all 0.3s ease;
+            }
+
+            .footer-newsletter input[type="email"]:focus {
+                border-color: var(--secondary-color);
+                box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+            }
+
+            .footer-newsletter .btn-primary {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.95rem;
+                border-radius: 6px;
+                border-width: 2px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .socials {
+                display: flex;
+                gap: 0.75rem;
+                margin-top: 1rem;
+            }
+
+            .socials a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+                background: rgba(255,255,255,0.04);
+                color: var(--text-light);
+                text-decoration: none;
+                font-size: 1.1rem;
+                transition: all 0.2s ease;
+            }
+
+            .socials a:hover {
+                transform: translateY(-4px);
+                background: var(--secondary-color);
+                color: var(--primary-color);
+                box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            }
+
+            .footer-bottom {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid rgba(255,255,255,0.03);
+                color: rgba(255,255,255,0.7);
+                font-size: 0.9rem;
+            }
+
+            .footer-bottom-links {
+                display: flex;
+                gap: 1.5rem;
+            }
+
+            .footer-bottom-links a {
+                color: rgba(255,255,255,0.7);
+                text-decoration: none;
+                transition: color 0.2s ease;
+            }
+
+            .footer-bottom-links a:hover {
+                color: var(--secondary-color);
+            }
+
+            #back-to-top {
+                background: rgba(255,255,255,0.06);
+                color: var(--text-light);
+                border: none;
+                padding: 0.6rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 0.9rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                transition: all 0.2s ease;
+            }
+
+            #back-to-top:hover {
+                transform: translateY(-3px);
+                background: var(--secondary-color);
+                color: var(--primary-color);
+                box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            }
+
+            #back-to-top.hidden {
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(6px);
+            }
+
+            @media (max-width: 900px) {
+                .footer-top {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 2rem 1.5rem;
+                }
+                .footer-newsletter {
+                    grid-column: 1 / -1;
+                }
+                .footer-brand {
+                    grid-column: 1 / -1;
+                }
+            }
+
+            @media (max-width: 520px) {
+                .footer-top {
+                    grid-template-columns: 1fr;
+                }
+                .footer-bottom {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 1rem;
+                    text-align: center;
+                }
+                .footer-bottom-links {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 1rem;
+                }
+                #back-to-top {
+                    align-self: center;
+                    margin-top: 0.5rem;
+                }
+            }
+        </style>
+
+        <div class="footer-top">
+            <div class="footer-brand" aria-hidden="false">
+                <div class="logo">LUXE</div>
+                <p class="brand-desc">Experience the pinnacle of luxury fashion. Curated collections, exceptional craftsmanship, and unparalleled service for the discerning individual. Where elegance meets innovation.</p>
+                <div class="socials" aria-label="Social links">
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Pinterest">📌</a>
+                    <a href="#" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="premium.html">Premium Collection</a></li>
+                    <li><a href="sustainable.html">Sustainable</a></li>
+                    <li><a href="accessories.html">Accessories</a></li>
+                    <li><a href="limited-edition.html">Limited Edition</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><strong>Customer Care:</strong> <a href="tel:+1234567890">+1 234 567 890</a></p>
+                <p><strong>Email:</strong> <a href="mailto:hello@luxe.com">hello@luxe.com</a></p>
+                <p><strong>Hours:</strong> Mon–Fri · 9am–6pm EST</p>
+                <p><strong>Address:</strong> 123 Luxury Avenue, New York, NY 10001</p>
+            </div>
+
+            <div class="footer-newsletter" aria-label="Newsletter signup">
+                <h4>Stay Updated</h4>
+                <p style="color: rgba(255,255,255,0.7); margin-bottom: 1rem; font-size: 0.9rem;">Subscribe to our newsletter for exclusive updates, early access, and special offers.</p>
+                <form id="newsletter-form" novalidate>
+                    <input type="email" name="email" placeholder="Enter your email" aria-label="Email address" required>
+                    <button class="btn btn-primary" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>© <span id="luxe-year"></span> LUXE. All rights reserved. | Premium Fashion Store</div>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns & Exchanges</a>
+            </div>
+            <button id="back-to-top" class="icon-btn hidden" aria-label="Back to top">↑ Back to top</button>
+        </div>
+
+        <script>
+            (function () {
+                // set year
+                const yearEl = document.getElementById('luxe-year');
+                if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+                // newsletter
+                const form = document.getElementById('newsletter-form');
+                if (form) {
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const email = (form.email && form.email.value || '').trim();
+                        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                        if (!valid) {
+                            alert('Please enter a valid email address.');
+                            return;
+                        }
+                        // UX feedback
+                        const btn = form.querySelector('button[type="submit"]');
+                        const orig = btn.textContent;
+                        btn.textContent = 'Subscribed ✓';
+                        btn.disabled = true;
+                        setTimeout(() => { 
+                            btn.textContent = orig; 
+                            btn.disabled = false; 
+                            form.reset(); 
+                            alert('Thank you for subscribing to LUXE! You\'ll receive our newsletter soon.'); 
+                        }, 1500);
+                    });
+                }
+
+                // back to top behavior
+                const back = document.getElementById('back-to-top');
+                if (back) {
+                    const toggleVisibility = () => {
+                        if (window.scrollY > 300) back.classList.remove('hidden');
+                        else back.classList.add('hidden');
+                    };
+                    back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                    window.addEventListener('scroll', toggleVisibility);
+                    // initial
+                    toggleVisibility();
+                }
+            })();
+        </script>
+    </footer>
+
+    <script>
+        // Hamburger menu
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Icon button functions
+        function toggleSearch() {
+            alert('Search collections by name, category, or style');
+        }
+        
+        function toggleWishlist() {
+            alert('Your wishlist is empty. Start adding collections you love!');
+        }
+        
+        function viewCart() {
+            alert('Your shopping cart is currently empty. Begin your luxury shopping experience.');
+        }
+
+        // Filter functionality
+        let currentFilter = 'all';
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const collectionCards = document.querySelectorAll('.collection-card');
+
+        function filterCollections(category) {
+            currentFilter = category;
+            
+            // Update active tab
+            filterTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.includes(category.charAt(0).toUpperCase() + category.slice(1)) || 
+                    (category === 'all' && tab.textContent === 'All Collections')) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Filter cards
+            collectionCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category').includes(category)) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Sort functionality
+        function sortCollections(criteria) {
+            const container = document.querySelector('.collections-grid');
+            const cards = Array.from(container.querySelectorAll('.collection-card'));
+            
+            cards.sort((a, b) => {
+                const titleA = a.querySelector('.collection-title').textContent;
+                const titleB = b.querySelector('.collection-title').textContent;
+                
+                switch(criteria) {
+                    case 'name':
+                        return titleA.localeCompare(titleB);
+                    case 'newest':
+                        // Simulating newest first - in real app this would use actual dates
+                        return Math.random() - 0.5;
+                    case 'popular':
+                        // Simulating popularity - in real app this would use actual data
+                        return Math.random() - 0.5;
+                    default: // featured
+                        return 0;
+                }
+            });
+            
+            // Reappend sorted cards
+            cards.forEach(card => container.appendChild(card));
+            
+            // Show feedback
+            const sortLabels = {
+                'featured': 'Featured First',
+                'newest': 'Newest First',
+                'popular': 'Most Popular',
+                'name': 'Alphabetical'
+            };
+            alert(`Sorted by: ${sortLabels[criteria]}`);
+        }
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Collection card click handlers
+        document.querySelectorAll('.collection-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('btn')) {
+                    const title = this.querySelector('.collection-title').textContent;
+                    alert(`Exploring ${title} collection...`);
+                }
+            });
+        });
+
+        // Responsive navigation adjustment
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

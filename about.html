@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - LUXE Premium Fashion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #d4af37;
+            --accent-color: #f5f5f5;
+            --text-dark: #2c2c2c;
+            --text-light: #ffffff;
+            --hover-color: #c99f2e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #f8f8f8;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            color: var(--text-light);
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.1;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--text-light);
+        }
+
+        .breadcrumb span {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* About Hero */
+        .about-hero {
+            padding: 6rem 2rem;
+            background: var(--text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            position: relative;
+            padding-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Mission Vision */
+        .mission-vision {
+            padding: 6rem 2rem;
+            background: var(--accent-color);
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .mv-card {
+            background: var(--text-light);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .mv-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .mv-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .mv-card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Values */
+        .values {
+            padding: 6rem 2rem;
+            background: var(--text-light);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2.5rem;
+            border-radius: 12px;
+            background: var(--accent-color);
+            transition: all 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            background: var(--text-light);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+        }
+
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            color: var(--text-light);
+        }
+
+        .team .section-title {
+            color: var(--text-light);
+        }
+
+        .team .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .team-card {
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .team-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            border: 3px solid var(--secondary-color);
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .position {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Timeline */
+        .timeline {
+            padding: 6rem 2rem;
+            background: var(--text-light);
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 4rem auto 0;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 4rem;
+            position: relative;
+            width: 50%;
+            padding: 2rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 4rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-left: 4rem;
+        }
+
+        .timeline-year {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .timeline-content {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            top: 2rem;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: var(--primary-color);
+                gap: 0;
+                padding: 1rem 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu a {
+                padding: 0.8rem 2rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(10px, 10px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+
+            .nav-icons {
+                gap: 1rem;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .mv-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timeline-container::before {
+                left: 0;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                text-align: left !important;
+                padding-left: 4rem !important;
+                padding-right: 2rem !important;
+            }
+
+            .timeline-item::before {
+                left: -10px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .page-header {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about-content, .mv-grid, .values-grid, .team-grid {
+                padding: 0 1rem;
+            }
+
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">LUXE</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+            <button class="icon-btn" onclick="toggleWishlist()">❤️</button>
+            <button class="icon-btn" onclick="viewCart()">🛍️</button>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1 class="page-title">Our Story</h1>
+            <p class="page-subtitle">Discover the journey of LUXE - where craftsmanship meets innovation, and luxury becomes an experience.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>/</span>
+                <span>About Us</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Redefining Luxury Fashion</h2>
+            <p class="section-subtitle scroll-animate">For over a decade, LUXE has been at the forefront of luxury fashion, combining timeless elegance with contemporary design.</p>
+            
+            <div class="about-content">
+                <div class="about-text scroll-animate">
+                    <h2>The LUXE Philosophy</h2>
+                    <p>Founded in 2010, LUXE emerged from a simple yet powerful idea: luxury should be accessible, sustainable, and deeply personal. We believe that true luxury isn't about price tags—it's about craftsmanship, quality, and the stories behind each piece.</p>
+                    <p>Our journey began in a small atelier in Milan, where our founder, Alessandro Moretti, envisioned a fashion house that would bridge the gap between traditional Italian craftsmanship and modern, sustainable practices. Today, we've grown into a global brand while staying true to our roots.</p>
+                    <p>Every LUXE collection tells a story. From the sourcing of our materials to the final stitch, we ensure that each piece embodies our core values of quality, sustainability, and exceptional design.</p>
+                </div>
+                <div class="about-image scroll-animate">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="LUXE Atelier">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card scroll-animate">
+                    <div class="mv-icon">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>To redefine luxury fashion by creating sustainable, timeless pieces that empower individuals to express their unique style while making a positive impact on our planet and communities.</p>
+                </div>
+                
+                <div class="mv-card scroll-animate">
+                    <div class="mv-icon">👁️</div>
+                    <h3>Our Vision</h3>
+                    <p>To become the world's most respected luxury fashion house, known for our commitment to craftsmanship, innovation, and environmental stewardship while inspiring a new generation of conscious consumers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="values">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Our Core Values</h2>
+            <p class="section-subtitle scroll-animate">The principles that guide everything we do at LUXE</p>
+            
+            <div class="values-grid">
+                <div class="value-card scroll-animate">
+                    <div class="value-icon">✨</div>
+                    <h3>Quality Excellence</h3>
+                    <p>We never compromise on quality. Every material is carefully selected, and every garment is meticulously crafted to perfection.</p>
+                </div>
+                
+                <div class="value-card scroll-animate">
+                    <div class="value-icon">🌍</div>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to ethical sourcing, eco-friendly materials, and sustainable practices throughout our supply chain.</p>
+                </div>
+                
+                <div class="value-card scroll-animate">
+                    <div class="value-icon">🎨</div>
+                    <h3>Innovation</h3>
+                    <p>We blend traditional craftsmanship with innovative techniques to create unique, forward-thinking designs.</p>
+                </div>
+                
+                <div class="value-card scroll-animate">
+                    <div class="value-icon">🤝</div>
+                    <h3>Customer Centric</h3>
+                    <p>Our customers are at the heart of everything we do. We strive to exceed expectations at every touchpoint.</p>
+                </div>
+                
+                <div class="value-card scroll-animate">
+                    <div class="value-icon">⚖️</div>
+                    <h3>Integrity</h3>
+                    <p>We conduct our business with honesty, transparency, and respect for all people and the environment.</p>
+                </div>
+                
+                <div class="value-card scroll-animate">
+                    <div class="value-icon">💎</div>
+                    <h3>Timeless Design</h3>
+                    <p>We create pieces that transcend trends, offering enduring style that can be cherished for generations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Our Journey</h2>
+            <p class="section-subtitle scroll-animate">Milestones that shaped LUXE into what it is today</p>
+            
+            <div class="timeline-container">
+                <div class="timeline-item scroll-animate">
+                    <div class="timeline-year">2010</div>
+                    <h3 class="timeline-title">The Beginning</h3>
+                    <div class="timeline-content">LUXE was founded in Milan with a small atelier focusing on bespoke tailoring and luxury accessories.</div>
+                </div>
+                
+                <div class="timeline-item scroll-animate">
+                    <div class="timeline-year">2013</div>
+                    <h3 class="timeline-title">First International Show</h3>
+                    <div class="timeline-content">Debuted at Paris Fashion Week, gaining international recognition for our sustainable luxury approach.</div>
+                </div>
+                
+                <div class="timeline-item scroll-animate">
+                    <div class="timeline-year">2015</div>
+                    <h3 class="timeline-title">Sustainable Initiative</h3>
+                    <div class="timeline-content">Launched our "Green Luxury" initiative, committing to 100% sustainable materials by 2025.</div>
+                </div>
+                
+                <div class="timeline-item scroll-animate">
+                    <div class="timeline-year">2018</div>
+                    <h3 class="timeline-title">Global Expansion</h3>
+                    <div class="timeline-content">Opened flagship stores in New York, Tokyo, and Dubai, establishing LUXE as a global luxury brand.</div>
+                </div>
+                
+                <div class="timeline-item scroll-animate">
+                    <div class="timeline-year">2021</div>
+                    <h3 class="timeline-title">Digital Innovation</h3>
+                    <div class="timeline-content">Launched our AR virtual try-on and 3D customization platform, revolutionizing online luxury shopping.</div>
+                </div>
+                
+                <div class="timeline-item scroll-animate">
+                    <div class="timeline-year">2023</div>
+                    <h3 class="timeline-title">Carbon Neutral</h3>
+                    <div class="timeline-content">Achieved carbon neutral status across all operations and became a certified B Corporation.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Leadership Team</h2>
+            <p class="section-subtitle scroll-animate">The visionaries behind LUXE's success</p>
+            
+            <div class="team-grid">
+                <div class="team-card scroll-animate">
+                    <div class="team-image">
+                        <img src="Cristiano.jpg" alt="Alessandro Moretti">
+                    </div>
+                    <h3>Alessandro Moretti</h3>
+                    <div class="position">Founder & Creative Director</div>
+                    <p>Former head designer at several Italian fashion houses, Alessandro founded LUXE with a vision to create sustainable luxury.</p>
+                </div>
+                
+                <div class="team-card scroll-animate">
+                    <div class="team-image">
+                        <img src="mom1.jpg" alt="Isabella Rossi">
+                    </div>
+                    <h3>Isabella Rossi</h3>
+                    <div class="position">Head of Design</div>
+                    <p>With 15+ years in luxury fashion, Isabella brings innovative design concepts while honoring traditional craftsmanship.</p>
+                </div>
+                
+                <div class="team-card scroll-animate">
+                    <div class="team-image">
+                        <img src="me3.jpg" alt="Marcus Chen">
+                    </div>
+                    <h3>Marcus Chen</h3>
+                    <div class="position">Sustainability Director</div>
+                    <p>Leading our environmental initiatives, Marcus ensures every aspect of our supply chain meets the highest sustainability standards.</p>
+                </div>
+                
+                <div class="team-card scroll-animate">
+                    <div class="team-image">
+                        <img src="Mine.jpg" alt="Sophie Laurent">
+                    </div>
+                    <h3>Sophie Laurent</h3>
+                    <div class="position">Global Operations</div>
+                    <p>Sophie manages our worldwide operations, ensuring seamless experiences for our customers across all markets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content scroll-animate">
+                <h2 class="cta-title">Join Our Journey</h2>
+                <p class="cta-text">Experience the LUXE difference. Explore our collections, discover our story, and become part of a community that values quality, sustainability, and timeless style.</p>
+                <a href="collections.html" class="btn btn-primary">Explore Collections</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="site-footer" role="contentinfo" aria-label="Site Footer">
+        <style>
+            .site-footer {
+                background: linear-gradient(180deg, rgba(26,26,26,1) 0%, rgba(22,22,22,1) 100%);
+                color: var(--text-light);
+                padding: 4rem 2rem 1.5rem;
+                border-top: 4px solid var(--secondary-color);
+                box-shadow: 0 -6px 30px rgba(0,0,0,0.25);
+            }
+
+            .footer-top {
+                max-width: 1200px;
+                margin: 0 auto 2rem;
+                display: grid;
+                grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+                gap: 2rem;
+                align-items: start;
+            }
+
+            .footer-brand .logo {
+                font-size: 1.8rem;
+                color: var(--secondary-color);
+                font-weight: 800;
+                letter-spacing: 2px;
+                margin-bottom: 0.8rem;
+            }
+
+            .brand-desc {
+                color: rgba(255,255,255,0.85);
+                font-size: 1rem;
+                line-height: 1.6;
+                margin-bottom: 1rem;
+            }
+
+            .footer-nav h4,
+            .footer-contact h4,
+            .footer-newsletter h4 {
+                color: var(--text-light);
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+            }
+
+            .footer-nav ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .footer-nav a,
+            .footer-contact a {
+                color: rgba(255,255,255,0.85);
+                font-size: 0.95rem;
+                text-decoration: none;
+                display: inline-block;
+                margin-bottom: 0.6rem;
+                transition: all 0.2s ease;
+                padding: 0.2rem 0;
+            }
+
+            .footer-nav a:hover,
+            .footer-contact a:hover {
+                color: var(--secondary-color);
+                transform: translateX(5px);
+            }
+
+            .footer-contact p {
+                margin: 0 0 0.7rem 0;
+                color: rgba(255,255,255,0.85);
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+
+            .footer-newsletter form {
+                display: flex;
+                gap: 0.6rem;
+                align-items: center;
+                margin-bottom: 1rem;
+            }
+
+            .footer-newsletter input[type="email"] {
+                flex: 1 1 auto;
+                padding: 0.8rem 1rem;
+                border-radius: 6px;
+                border: 1px solid rgba(255,255,255,0.08);
+                background: rgba(255,255,255,0.03);
+                color: var(--text-light);
+                outline: none;
+                font-size: 0.95rem;
+                transition: all 0.3s ease;
+            }
+
+            .footer-newsletter input[type="email"]:focus {
+                border-color: var(--secondary-color);
+                box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+            }
+
+            .footer-newsletter .btn-primary {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.95rem;
+                border-radius: 6px;
+                border-width: 2px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .socials {
+                display: flex;
+                gap: 0.75rem;
+                margin-top: 1rem;
+            }
+
+            .socials a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+                background: rgba(255,255,255,0.04);
+                color: var(--text-light);
+                text-decoration: none;
+                font-size: 1.1rem;
+                transition: all 0.2s ease;
+            }
+
+            .socials a:hover {
+                transform: translateY(-4px);
+                background: var(--secondary-color);
+                color: var(--primary-color);
+                box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            }
+
+            .footer-bottom {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid rgba(255,255,255,0.03);
+                color: rgba(255,255,255,0.7);
+                font-size: 0.9rem;
+            }
+
+            .footer-bottom-links {
+                display: flex;
+                gap: 1.5rem;
+            }
+
+            .footer-bottom-links a {
+                color: rgba(255,255,255,0.7);
+                text-decoration: none;
+                transition: color 0.2s ease;
+            }
+
+            .footer-bottom-links a:hover {
+                color: var(--secondary-color);
+            }
+
+            #back-to-top {
+                background: rgba(255,255,255,0.06);
+                color: var(--text-light);
+                border: none;
+                padding: 0.6rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 0.9rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                transition: all 0.2s ease;
+            }
+
+            #back-to-top:hover {
+                transform: translateY(-3px);
+                background: var(--secondary-color);
+                color: var(--primary-color);
+                box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            }
+
+            #back-to-top.hidden {
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(6px);
+            }
+
+            @media (max-width: 900px) {
+                .footer-top {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 2rem 1.5rem;
+                }
+                .footer-newsletter {
+                    grid-column: 1 / -1;
+                }
+                .footer-brand {
+                    grid-column: 1 / -1;
+                }
+            }
+
+            @media (max-width: 520px) {
+                .footer-top {
+                    grid-template-columns: 1fr;
+                }
+                .footer-bottom {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 1rem;
+                    text-align: center;
+                }
+                .footer-bottom-links {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 1rem;
+                }
+                #back-to-top {
+                    align-self: center;
+                    margin-top: 0.5rem;
+                }
+            }
+        </style>
+
+        <div class="footer-top">
+            <div class="footer-brand" aria-hidden="false">
+                <div class="logo">LUXE</div>
+                <p class="brand-desc">Experience the pinnacle of luxury fashion. Curated collections, exceptional craftsmanship, and unparalleled service for the discerning individual. Where elegance meets innovation.</p>
+                <div class="socials" aria-label="Social links">
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Pinterest">📌</a>
+                    <a href="#" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="premium.html">Premium Collection</a></li>
+                    <li><a href="sustainable.html">Sustainable</a></li>
+                    <li><a href="accessories.html">Accessories</a></li>
+                    <li><a href="limited-edition.html">Limited Edition</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><strong>Customer Care:</strong> <a href="tel:+1234567890">+1 234 567 890</a></p>
+                <p><strong>Email:</strong> <a href="mailto:hello@luxe.com">hello@luxe.com</a></p>
+                <p><strong>Hours:</strong> Mon–Fri · 9am–6pm EST</p>
+                <p><strong>Address:</strong> 123 Luxury Avenue, New York, NY 10001</p>
+            </div>
+
+            <div class="footer-newsletter" aria-label="Newsletter signup">
+                <h4>Stay Updated</h4>
+                <p style="color: rgba(255,255,255,0.7); margin-bottom: 1rem; font-size: 0.9rem;">Subscribe to our newsletter for exclusive updates, early access, and special offers.</p>
+                <form id="newsletter-form" novalidate>
+                    <input type="email" name="email" placeholder="Enter your email" aria-label="Email address" required>
+                    <button class="btn btn-primary" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>© <span id="luxe-year"></span> LUXE. All rights reserved. | Premium Fashion Store</div>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns & Exchanges</a>
+            </div>
+            <button id="back-to-top" class="icon-btn hidden" aria-label="Back to top">↑ Back to top</button>
+        </div>
+
+        <script>
+            (function () {
+                // set year
+                const yearEl = document.getElementById('luxe-year');
+                if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+                // newsletter
+                const form = document.getElementById('newsletter-form');
+                if (form) {
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const email = (form.email && form.email.value || '').trim();
+                        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                        if (!valid) {
+                            alert('Please enter a valid email address.');
+                            return;
+                        }
+                        // UX feedback
+                        const btn = form.querySelector('button[type="submit"]');
+                        const orig = btn.textContent;
+                        btn.textContent = 'Subscribed ✓';
+                        btn.disabled = true;
+                        setTimeout(() => { 
+                            btn.textContent = orig; 
+                            btn.disabled = false; 
+                            form.reset(); 
+                            alert('Thank you for subscribing to LUXE! You\'ll receive our newsletter soon.'); 
+                        }, 1500);
+                    });
+                }
+
+                // back to top behavior
+                const back = document.getElementById('back-to-top');
+                if (back) {
+                    const toggleVisibility = () => {
+                        if (window.scrollY > 300) back.classList.remove('hidden');
+                        else back.classList.add('hidden');
+                    };
+                    back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                    window.addEventListener('scroll', toggleVisibility);
+                    // initial
+                    toggleVisibility();
+                }
+            })();
+        </script>
+    </footer>
+
+    <script>
+        // Hamburger menu
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Icon button functions
+        function toggleSearch() {
+            alert('Search functionality coming soon! Browse our collections to discover luxury fashion.');
+        }
+        
+        function toggleWishlist() {
+            alert('Your wishlist is empty. Start building your luxury collection!');
+        }
+        
+        function viewCart() {
+            alert('Your shopping cart is currently empty. Begin your luxury shopping experience.');
+        }
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Responsive navigation adjustment
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
